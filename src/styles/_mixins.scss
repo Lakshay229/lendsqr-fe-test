@@ -1,0 +1,70 @@
+@use 'variables' as *;
+
+@mixin mobile {
+  @media (max-width: #{$breakpoint-mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$breakpoint-tablet}) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: #{$breakpoint-laptop}) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin status-badge($color, $bg) {
+  color: $color;
+  background-color: $bg;
+  border-radius: $radius-pill;
+  padding: 4px 16px;
+  font-size: $font-size-sm;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: capitalize;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $color;
+  }
+}
+
+@mixin card {
+  background: $bg-white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  border: 1px solid $border-light;
+}
+
+@mixin transition($props: all, $duration: 0.2s) {
+  transition: $props $duration ease;
+}

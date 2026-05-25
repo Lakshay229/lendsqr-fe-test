@@ -1,0 +1,76 @@
+// Brand Colors
+$primary: #39CDCC;
+$primary-dark: #2FB7B6;
+$secondary: #213F7D;
+$secondary-light: #3A5598;
+
+// Background
+$bg-white: #FFFFFF;
+$bg-light: #FBFBFB;
+$bg-sidebar: #FFFFFF;
+
+// Text Colors
+$text-primary: #213F7D;
+$text-secondary: #545F7D;
+$text-dark: #1A1F36;
+$text-muted: #8B8B8B;
+$text-label: #545F7D;
+
+// Status Colors
+$status-active: #39CD62;
+$status-active-bg: rgba(57, 205, 98, 0.06);
+$status-inactive: #545F7D;
+$status-inactive-bg: rgba(84, 95, 125, 0.06);
+$status-pending: #E9B200;
+$status-pending-bg: rgba(233, 178, 0, 0.06);
+$status-blacklisted: #E4033B;
+$status-blacklisted-bg: rgba(228, 3, 59, 0.06);
+
+// Stat Card Colors
+$card-users: #DF18FF;
+$card-active: #5718FF;
+$card-loans: #F55F44;
+$card-savings: #FF3366;
+
+// Layout
+$sidebar-width: 283px;
+$header-height: 80px;
+
+// Borders
+$border-color: #E5E5E5;
+$border-light: rgba(84, 95, 125, 0.14);
+
+// Shadows
+$shadow-sm: 0px 4px 20px rgba(0, 0, 0, 0.05);
+$shadow-md: 3px 5px 20px rgba(0, 0, 0, 0.04);
+$shadow-card: 0px 2px 4px rgba(0, 0, 0, 0.06);
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+
+// Border Radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-pill: 100px;
+
+// Typography
+$font-family: 'Work Sans', sans-serif;
+$font-size-xs: 10px;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 24px;
+$font-size-2xl: 32px;
+
+// Breakpoints
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-laptop: 1024px;
+$breakpoint-desktop: 1280px;
