@@ -1,0 +1,45 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: $bg-light;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  margin-top: $header-height;
+}
+
+.main {
+  flex: 1;
+  margin-left: $sidebar-width;
+  padding: 40px;
+  min-height: calc(100vh - #{$header-height});
+  background: $bg-light;
+
+  @include laptop {
+    margin-left: 0;
+    padding: 24px 20px;
+  }
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.overlay {
+  display: none;
+
+  @include laptop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    top: $header-height;
+  }
+}

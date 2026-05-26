@@ -1,0 +1,273 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.loginPage {
+  display: flex;
+  min-height: 100vh;
+  background: $bg-white;
+
+  @include tablet {
+    flex-direction: column;
+  }
+}
+
+// ── Left Panel ──────────────────────────────────────────────
+.leftPanel {
+  flex: 1;
+  background: $bg-white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  position: relative;
+  overflow: hidden;
+
+  // Decorative blobs
+  &::before {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    top: -100px;
+    right: -100px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    bottom: -60px;
+    left: -60px;
+  }
+
+  @include tablet {
+    padding: 32px 24px 24px;
+    min-height: 240px;
+  }
+}
+
+.leftLogo {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 2;
+
+  @include tablet {
+    position: static;
+    margin-bottom: 16px;
+  }
+}
+
+// Logo for the left panel
+.logoImgWhite {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.heroImage {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 20px;
+  z-index: 1;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @include tablet {
+    max-width: 340px;
+    margin-top: 0;
+  }
+
+  @include mobile {
+    max-width: 240px;
+  }
+}
+
+// ── Right Panel ─────────────────────────────────────────────
+.rightPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  background: $bg-white;
+
+  @include tablet {
+    padding: 40px 24px 60px;
+  }
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 420px;
+}
+
+// Mobile-only logo (dark version, shown on right panel)
+.mobileLogo {
+  display: none;
+  margin-bottom: 32px;
+
+  @include tablet {
+    display: block;
+  }
+}
+
+.logoImgDark {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+// ── Form Typography ──────────────────────────────────────────
+.title {
+  font-size: 40px;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+
+  @include mobile {
+    font-size: 28px;
+  }
+}
+
+.subtitle {
+  font-size: $font-size-md;
+  color: $text-secondary;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+// ── Form Inputs ──────────────────────────────────────────────
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &.hasError {
+    .input {
+      border-color: $status-blacklisted;
+
+      &:focus {
+        border-color: $status-blacklisted;
+        box-shadow: 0 0 0 3px rgba(228, 3, 59, 0.1);
+      }
+    }
+  }
+}
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  border: 1px solid rgba(84, 95, 125, 0.3);
+  border-radius: $radius-sm;
+  font-size: $font-size-base;
+  color: $text-dark;
+  background: $bg-white;
+  @include transition;
+
+  &::placeholder {
+    color: rgba(84, 95, 125, 0.5);
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba(57, 205, 204, 0.15);
+  }
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .input {
+    padding-right: 70px;
+  }
+}
+
+.showPasswordBtn {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: $primary;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  @include transition;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+.errorMsg {
+  font-size: $font-size-xs;
+  color: $status-blacklisted;
+  font-weight: 400;
+}
+
+.forgotPassword {
+  font-size: 12px;
+  font-weight: 600;
+  color: $primary;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  align-self: flex-start;
+  @include transition;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+  }
+}
+
+.loginBtn {
+  width: 100%;
+  height: 50px;
+  background: $primary;
+  color: white;
+  border: none;
+  border-radius: $radius-sm;
+  font-size: $font-size-base;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  @include transition;
+
+  &:hover:not(:disabled) {
+    background: $primary-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(57, 205, 204, 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
