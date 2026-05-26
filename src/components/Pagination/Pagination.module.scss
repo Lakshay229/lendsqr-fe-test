@@ -1,0 +1,67 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-light;
+  background: $bg-light;
+  color: $text-secondary;
+  @include flex-center;
+  cursor: pointer;
+  @include transition;
+
+  &:hover:not(:disabled) {
+    background: $primary;
+    color: white;
+    border-color: $primary;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pageBtn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: $radius-sm;
+  border: none;
+  background: none;
+  color: $text-secondary;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  @include transition;
+
+  &:hover {
+    background: rgba(57, 205, 204, 0.08);
+    color: $primary;
+  }
+
+  &.active {
+    background: $primary;
+    color: white;
+    font-weight: 600;
+  }
+}
+
+.ellipsis {
+  padding: 0 4px;
+  color: $text-muted;
+  font-size: $font-size-sm;
+}

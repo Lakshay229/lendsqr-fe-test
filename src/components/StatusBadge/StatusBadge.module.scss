@@ -1,0 +1,45 @@
+@use '../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &.active {
+    color: $status-active;
+    background: $status-active-bg;
+    &::before { background: $status-active; }
+  }
+
+  &.inactive {
+    color: $status-inactive;
+    background: $status-inactive-bg;
+    &::before { background: $status-inactive; }
+  }
+
+  &.pending {
+    color: $status-pending;
+    background: $status-pending-bg;
+    &::before { background: $status-pending; }
+  }
+
+  &.blacklisted {
+    color: $status-blacklisted;
+    background: $status-blacklisted-bg;
+    &::before { background: $status-blacklisted; }
+  }
+}

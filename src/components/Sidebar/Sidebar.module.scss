@@ -1,0 +1,148 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.sidebar {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  width: $sidebar-width;
+  height: calc(100vh - #{$header-height});
+  background: $bg-white;
+  box-shadow: 3px 0 20px rgba(0, 0, 0, 0.04);
+  overflow-y: auto;
+  z-index: 100;
+  padding-bottom: 40px;
+  scrollbar-width: thin;
+  scrollbar-color: $border-color transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $border-color;
+    border-radius: 2px;
+  }
+
+  @include laptop {
+    transform: translateX(-100%);
+    @include transition(transform, 0.3s);
+    z-index: 101;
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.orgSwitcher {
+  @include flex-start;
+  gap: 10px;
+  padding: 24px 30px;
+  border-bottom: 1px solid $border-light;
+
+  .orgSelect {
+    flex: 1;
+    border: none;
+    font-size: $font-size-base;
+    color: $text-primary;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    outline: none;
+  }
+}
+
+.dashboardLink {
+  @include flex-start;
+  gap: 10px;
+  padding: 14px 30px;
+  color: $text-secondary;
+  font-size: $font-size-base;
+  font-weight: 500;
+  @include transition;
+  width: 100%;
+
+  &:hover {
+    background: rgba(57, 205, 204, 0.06);
+    color: $text-primary;
+  }
+
+  &.active {
+    background: rgba(57, 205, 204, 0.06);
+    color: $text-primary;
+    font-weight: 600;
+    border-left: 3px solid $primary;
+  }
+}
+
+.nav {
+  padding: 8px 0;
+}
+
+.section {
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-secondary;
+  letter-spacing: 1px;
+  padding: 0 30px 8px;
+  text-transform: uppercase;
+}
+
+.navItem {
+  @include flex-start;
+  gap: 10px;
+  padding: 14px 30px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: $text-secondary;
+  font-size: $font-size-base;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  display: flex;
+  @include transition;
+  border-left: 3px solid transparent;
+
+  &:hover {
+    background: rgba(57, 205, 204, 0.06);
+    color: $text-primary;
+  }
+
+  &.active {
+    background: rgba(57, 205, 204, 0.06);
+    color: $text-primary;
+    font-weight: 600;
+    border-left-color: $primary;
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.7;
+  flex-shrink: 0;
+
+  .navItem:hover &,
+  .active & {
+    opacity: 1;
+  }
+}
+
+.footer {
+  padding: 20px 30px 0;
+  border-top: 1px solid $border-light;
+  margin-top: 20px;
+}
+
+.version {
+  font-size: $font-size-xs;
+  color: $text-muted;
+  margin-top: 16px;
+  padding-left: 30px;
+}
