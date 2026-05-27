@@ -1,0 +1,335 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.userDetailsPage {
+  width: 100%;
+}
+
+.breadcrumb {
+  margin-bottom: 24px;
+}
+
+.backBtn {
+  @include flex-start;
+  gap: 8px;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $text-secondary;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  @include transition;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.headerRow {
+  @include flex-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.actionBtns {
+  display: flex;
+  gap: 16px;
+}
+
+.blacklistBtn {
+  padding: 12px 24px;
+  border: 1px solid $status-blacklisted;
+  border-radius: $radius-pill;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: $status-blacklisted;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  @include transition;
+
+  &:hover {
+    background: rgba(228, 3, 59, 0.05);
+  }
+}
+
+.activateBtn {
+  padding: 12px 24px;
+  border: 1px solid $primary;
+  border-radius: $radius-pill;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: $primary;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  @include transition;
+
+  &:hover {
+    background: rgba(57, 205, 204, 0.06);
+  }
+}
+
+.profileCard {
+  @include card;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 30px 32px;
+  flex-wrap: wrap;
+
+  @include tablet {
+    gap: 20px;
+    padding: 24px 20px;
+  }
+}
+
+.avatarSection {
+  @include flex-start;
+  gap: 20px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @include tablet {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+.userName {
+  font-size: 22px;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 8px;
+}
+
+.userId {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.divider {
+  width: 1px;
+  height: 72px;
+  background: $border-light;
+  flex-shrink: 0;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.tierSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tierLabel {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $text-secondary;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.balanceSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.balance {
+  font-size: 22px;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.accountInfo {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.tabsWrapper {
+  overflow-x: auto;
+  border-top: 2px solid $border-light;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 32px;
+}
+
+.tab {
+  padding: 16px 24px;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $text-secondary;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  @include transition;
+
+  &:hover {
+    color: $text-primary;
+  }
+
+  &.activeTab {
+    color: $primary;
+    border-bottom-color: $primary;
+    font-weight: 600;
+  }
+}
+
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.infoSection {
+  @include card;
+  padding: 32px;
+
+  @include tablet {
+    padding: 20px;
+  }
+}
+
+.sectionTitle {
+  font-size: $font-size-base;
+  font-weight: 600;
+  color: $text-primary;
+  padding-bottom: 20px;
+  border-bottom: 1px solid $border-light;
+  margin-bottom: 24px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px 16px;
+
+  @include laptop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  font-weight: 500;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.infoValue {
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $text-primary;
+  word-break: break-word;
+}
+
+.emptyState {
+  @include flex-center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px;
+  color: $text-muted;
+  font-size: $font-size-sm;
+}
+
+.loading {
+  @include flex-center;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 300px;
+  color: $text-secondary;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid $border-light;
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.notFound {
+  @include flex-center;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 300px;
+
+  h2 {
+    font-size: 20px;
+    color: $text-primary;
+  }
+
+  button {
+    padding: 12px 24px;
+    background: $primary;
+    color: white;
+    border: none;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
